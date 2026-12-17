@@ -1,0 +1,8 @@
+.env
+clients.db
+*.db
+__pycache__/
+*.pyc
+venv/
+.venv/
+uploads/

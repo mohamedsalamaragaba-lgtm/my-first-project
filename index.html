@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Medical Lab Scanner</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>AI Medical Lab Scanner</h1>
+        <p>منصة ذكية لقراءة نتائج التحاليل الطبية</p>
+    </header>
+
+    <main>
+
+        <!-- قسم الميكروسكوب -->
+
+        <section class="hero">
+
+            <div class="hero-text">
+                <h2>AI Medical Lab Scanner</h2>
+
+                <p>
+                    تقنية ذكية لاستخراج بيانات التحاليل الطبية
+                    وتنظيمها بطريقة سهلة وواضحة.
+                </p>
+
+                <span>AI POWERED MEDICAL TECHNOLOGY</span>
+            </div>
+
+            <!-- مساحة الميكروسكوب والمؤثرات -->
+
+            <div class="microscope-stage">
+
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="orbit orbit-three"></div>
+
+                <div class="microscope">
+
+                    <svg viewBox="0 0 300 260"
+                         width="100%"
+                         role="img"
+                         aria-label="رسم توضيحي لميكروسكوب طبي">
+
+                        <defs>
+                            <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#8df5ff"/>
+                                <stop offset="100%" stop-color="#087eaa"/>
+                            </linearGradient>
+                        </defs>
+
+                        <path d="M110 35 L150 20 L185 105 L145 120 Z"
+                              fill="url(#lens)"
+                              stroke="#b7f7ff"
+                              stroke-width="4"/>
+
+                        <path d="M145 120 L175 140 L155 165 L125 145 Z"
+                              fill="#18b8c8"/>
+
+                        <path d="M165 145 Q220 155 205 205"
+                              fill="none"
+                              stroke="#45d6e8"
+                              stroke-width="17"
+                              stroke-linecap="round"/>
+
+                        <path d="M205 205 L85 205"
+                              stroke="#45d6e8"
+                              stroke-width="13"
+                              stroke-linecap="round"/>
+
+                        <path d="M95 205 L95 225 L220 225"
+                              fill="none"
+                              stroke="#8df5ff"
+                              stroke-width="12"
+                              stroke-linecap="round"/>
+
+                        <path d="M80 150 L145 150"
+                              stroke="#8df5ff"
+                              stroke-width="9"
+                              stroke-linecap="round"/>
+
+                        <circle cx="145" cy="150" r="9" fill="#ffffff"/>
+
+                        <path d="M45 240 H255"
+                              stroke="#18b8c8"
+                              stroke-width="5"
+                              stroke-linecap="round"/>
+
+                        <circle cx="230" cy="65" r="5" fill="#8df5ff"/>
+                        <circle cx="65" cy="85" r="4" fill="#45d6e8"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="light-particle particle-one"></div>
+                <div class="light-particle particle-two"></div>
+                <div class="light-particle particle-three"></div>
+
+            </div>
+
+            <div class="hero-caption">
+                <span>PRECISION</span>
+                <span>•</span>
+                <span>TECHNOLOGY</span>
+                <span>•</span>
+                <span>MEDICAL ANALYSIS</span>
+            </div>
+
+        </section>
+
+
+        <!-- قسم إدخال التحاليل -->
+
+        <section class="scanner">
+
+            <h2>إدخال بيانات التحليل الطبي</h2>
+
+            <p>اختار الطريقة المناسبة ليك</p>
+
+            <div class="input-options">
+
+                <button type="button" onclick="chooseMode('write')">
+                    ⌨️ كتابة التحليل
+                </button>
+
+                <button type="button" onclick="chooseMode('photo')">
+                    📷 تصوير أو رفع صورة
+                </button>
+
+            </div>
+
+
+            <!-- الكتابة اليدوية -->
+
+            <div id="manualSection" hidden>
+
+                <h3>اكتب بيانات التحليل</h3>
+
+                <textarea
+                    id="manualReport"
+                    rows="8"
+                    placeholder="اكتب اسم التحليل والنتيجة والوحدة والمدى المرجعي إن وجد..."
+                ></textarea>
+
+                <button type="button" onclick="saveManualReport()">
+                    عرض التحليل
+                </button>
+
+            </div>
+
+
+            <!-- رفع صورة التحليل -->
+
+            <div id="photoSection" hidden>
+
+                <h3>ارفع صورة التحليل</h3>
+
+                <input
+                    type="file"
+                    id="reportImage"
+                    accept="image/png,image/jpeg"
+                >
+
+                <button type="button" onclick="readReport()">
+                    قراءة الصورة
+                </button>
+
+            </div>
+
+
+            <!-- عرض النتيجة -->
+
+            <div id="result" aria-live="polite">
+                ستظهر بيانات التحليل هنا
+            </div>
+
+
+            <!-- التنبيه الطبي -->
+
+            <p class="warning">
+                النظام يستخرج وينظم بيانات التحاليل فقط،
+                ولا يشخّص السرطان أو ينفيه.
+                يجب مراجعة الطبيب لتفسير النتائج.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- تسجيل خروج العميل -->
+
+    <footer>
+
+        <form action="/logout" method="POST">
+            <button type="submit">تسجيل الخروج</button>
+        </form>
+
+        <p>AI Medical Lab Scanner © 2026</p>
+
+    </footer>
+
+
+    <script src="/script.js"></script>
+
+</body>
+
+</html>
